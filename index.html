@@ -1680,7 +1680,7 @@
       if (activeClientId) renderClientDetail();
       baseSnap = snapshotOf(flattenForSync());
       renderInventario();
-      seedProveedores();
+      seedProveedores(json);
   }
 
   var AMOUNTS_HIDDEN_KEY = 'dara_amounts_hidden';
@@ -3390,7 +3390,11 @@
     ['prov-jj', 'J&J Multitiendas', 'propio'], ['prov-shein', 'SHEIN', 'propio'], ['prov-tiara', 'Shopping Tiara', 'propio'],
     ['prov-aqlindo', 'Ay que lindo', 'propio'], ['prov-analia', 'Analía Britos', 'consignacion'], ['prov-leti', 'Leti Leiva', 'consignacion']
   ];
-  function seedProveedores(){
+  var seedTried = false;
+  function seedProveedores(json){
+    // Solo si la planilla ya tiene la pestaña Proveedores (script nuevo) y una sola vez por sesión: evita bucles.
+    if (seedTried || !json || !Array.isArray(json.proveedores)) return;
+    seedTried = true;
     if (state.proveedores.length) return;
     SEED_PROVS.forEach(function(s){ state.proveedores.push({ id: s[0], nombre: s[1], tipo: s[2], creadoPor: '' }); });
     save();
