@@ -386,9 +386,10 @@
   nav#tabbar button .orb {
     width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
     color: #fff; background: linear-gradient(145deg, var(--rose) 0%, var(--rose-deep) 100%);
-    border: 4px solid var(--bg); box-shadow: 0 8px 20px rgba(217,140,160,0.45);
-    transition: transform .15s;
+    border: 4px solid var(--bg); box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    transition: transform .15s, box-shadow .25s;
   }
+  nav#tabbar button.tab-center.active .orb { box-shadow: 0 0 0 7px rgba(217,140,160,0.14), 0 8px 26px rgba(217,140,160,0.6); }
   nav#tabbar button.tab-center:active .orb { transform: scale(.94); }
   nav#tabbar button.tab-center .lbl { margin-top: 1px; }
 
@@ -553,8 +554,8 @@
   .btn-pair { display: flex; gap: 8px; margin-top: 8px; }
   .btn-pair .btn-secondary { margin-top: 0; flex: 1; padding: 10px 6px; font-size: 13.5px; }
   .round-plus {
-    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rose-deep); background: var(--rose-wash);
-    color: var(--rose-deep); font-size: 20px; line-height: 1; cursor: pointer; margin-left: 4px; padding: 0;
+    width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg);
+    color: var(--ink-soft); font-size: 19px; line-height: 1; cursor: pointer; margin-left: 4px; padding: 0;
     font-family: var(--font-sans); display: inline-flex; align-items: center; justify-content: center;
     transition: transform .15s;
   }
@@ -573,6 +574,14 @@
   .btn-pair .btn-primary { margin-top: 0; flex: 1; padding: 12px 6px; font-size: 14px; width: auto; }
   #view-saldo > .card:first-child { padding-top: 14px; padding-bottom: 16px; }
   #view-saldo > .card:first-child label { margin-top: 9px; }
+
+  .vta-sug { list-style: none; margin: 4px 0 6px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; max-height: 210px; overflow-y: auto; }
+  .vta-sug li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .vta-sug li:active, .vta-sug li:hover { background: var(--rose-wash); }
+  .vta-sug .sg-n { min-width: 0; }
+  .vta-sug .sg-s { font-size: 11.5px; color: var(--ink-soft); margin-top: 1px; }
+  .vta-sug .sg-p { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; font-size: 13px; }
+  .vta-sug .sg-p.out { color: var(--clay); }
 </style>
 </head>
 <body>
@@ -867,7 +876,6 @@
   <section id="view-ventas" class="view active">
     <section class="card" id="cajaEfectivoCard">
       <div class="balance-figure">
-        <div class="who">Disponible en caja</div>
         <div style="display:flex; align-items:center; gap:6px;">
           <button type="button" id="cajaDesgloseToggle" class="chevron-btn" aria-label="Ver efectivo y banco" title="Ver efectivo y banco">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -900,9 +908,7 @@
         <h2 class="section-title" id="ventaFormTitle">Nueva venta</h2>
         <input type="date" id="vtaFecha" class="date-pill" title="Tocá para cambiar la fecha">
       </div>
-      <label for="vtaCliente">Clienta (opcional)</label>
-      <input type="text" id="vtaCliente" placeholder="Nombre de la clienta" list="pedClienteList" autocomplete="off">
-      <label>Productos</label>
+      <input type="text" id="vtaCliente" aria-label="Clienta (opcional)" placeholder="Clienta (opcional)" list="pedClienteList" autocomplete="off">
       <div class="ped-item-header"><span>Unid.</span><span>Precio (Gs.)</span><span>Detalle</span><span></span></div>
       <div id="vtaItemsList"></div>
       <div class="btn-pair">
@@ -915,15 +921,14 @@
           <span class="total-edit">Gs. <input type="text" inputmode="decimal" id="vtaTotalOut"></span>
         </div>
       </div>
-      <label>Forma de cobro</label>
-      <div class="segmented fp" id="vtaFormaPago" style="margin-top:0;">
+      <div class="segmented fp" id="vtaFormaPago" style="margin-top:12px;" aria-label="Forma de cobro">
         <button type="button" data-fp="efectivo">Efectivo</button>
         <button type="button" data-fp="transferencia">Transferencia</button>
         <button type="button" data-fp="tarjeta">Tarjeta</button>
       </div>
       <label style="display:flex; align-items:center; gap:8px; margin-top:16px;">
         <input type="checkbox" id="vtaFacturado" style="width:18px; height:18px; margin:0; accent-color: var(--rose-deep);">
-        <span style="font-size:13.5px; color: var(--ink);">A facturar</span>
+        <span style="font-size:13.5px; color: var(--ink);">¿Quiere factura?</span>
       </label>
       <div id="vtaFacturaExtra" style="display:none;">
         <label for="vtaNumeroFacturaInput">Nº de factura <span class="tc-hint">— tocá para modificarlo</span></label>
@@ -2887,10 +2892,56 @@
       renderVtaTotal();
     });
     [unid, monto].forEach(function(el){ el.addEventListener('input', renderVtaTotal); });
+    attachInvSuggest(row, detalle);
     row.appendChild(unid); row.appendChild(monto); row.appendChild(detalle); row.appendChild(del);
     vtaItemsListEl.appendChild(row);
     actualizarVtaItemDelButtons();
     return row;
+  }
+
+  // Al escribir en "Detalle" se buscan productos del inventario (por nombre o código) y se completa la línea.
+  function attachInvSuggest(row, input){
+    var box = null;
+    function close(){ if (box) { box.remove(); box = null; } }
+    function aplicar(p, v){
+      row.dataset.varId = v.id;
+      row.querySelector('.vta-item-unid').value = row.querySelector('.vta-item-unid').value || '1';
+      row.querySelector('.vta-item-monto').value = p.precioVenta || '';
+      input.value = p.nombre + (p.codigo ? ' ' + p.codigo : '') + ((v.talle || v.color) ? ' · ' + varLabel(v) : '');
+      renderVtaTotal(); close();
+    }
+    input.addEventListener('input', function(){
+      var q = normTxt(input.value.trim());
+      close();
+      if (q.length < 2 || !state.productos.length) return;
+      var toks = q.split(/\s+/), sm = stockMap(), res = [];
+      state.productos.forEach(function(p){
+        if (!p.activo) return;
+        varsDe(p.id, true).forEach(function(v){
+          var hay = normTxt(p.nombre + ' ' + p.codigo + ' ' + v.talle + ' ' + v.color);
+          if (toks.every(function(t){ return hay.indexOf(t) !== -1; })) res.push({ p: p, v: v, s: sm[v.id] || 0 });
+        });
+      });
+      if (!res.length) return;
+      res.sort(function(a, b){ return (b.s > 0) - (a.s > 0) || a.p.nombre.localeCompare(b.p.nombre); });
+      box = document.createElement('ul'); box.className = 'vta-sug';
+      res.slice(0, 8).forEach(function(r){
+        var li = document.createElement('li');
+        var l = document.createElement('div'); l.className = 'sg-n';
+        l.appendChild(document.createTextNode(r.p.nombre + (r.p.codigo ? ' · ' + r.p.codigo : '')));
+        var sub = document.createElement('div'); sub.className = 'sg-s'; sub.textContent = varLabel(r.v); l.appendChild(sub);
+        var pr = document.createElement('div'); pr.className = 'sg-p' + (r.s <= 0 ? ' out' : '');
+        pr.textContent = fmt(r.p.precioVenta);
+        var st = document.createElement('div'); st.className = 'sg-s'; st.textContent = r.s <= 0 ? 'sin stock' : (r.s + ' en stock'); pr.appendChild(st);
+        li.appendChild(l); li.appendChild(pr);
+        li.addEventListener('mousedown', function(e){ e.preventDefault(); });
+        li.addEventListener('touchstart', function(e){ e.preventDefault(); aplicar(r.p, r.v); }, { passive: false });
+        li.addEventListener('click', function(){ aplicar(r.p, r.v); });
+        box.appendChild(li);
+      });
+      row.insertAdjacentElement('afterend', box);
+    });
+    input.addEventListener('blur', function(){ setTimeout(close, 150); });
   }
 
   function actualizarVtaItemDelButtons(){
