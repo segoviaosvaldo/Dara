@@ -343,7 +343,6 @@
     font-family: var(--font-sans); font-size: 14px; cursor: pointer;
   }
 
-  .sort-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
   .subtabs { display: flex; gap: 8px; }
   .subtab {
     flex: 1; padding: 9px 8px; border-radius: 20px; border: 1px solid var(--line);
@@ -351,12 +350,6 @@
     font-size: 13px; cursor: pointer;
   }
   .subtab.active { background: var(--rose-wash); border-color: var(--rose-deep); color: var(--rose-deep); font-weight: 600; }
-  .sort-label { margin: 0; font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
-  #clientSort {
-    flex: 1; font-family: var(--font-sans); font-size: 13px; padding: 8px 10px;
-    border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
-  }
-
   .client-detail { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
   .back-link { background:none; border:none; color: var(--rose-deep); font-size: 14px; padding: 0 0 6px; cursor: pointer; font-family: var(--font-sans); }
 
@@ -591,23 +584,71 @@
   #vtaFacturaExtra .inv-two:first-child > div:first-child { flex: 0 0 auto; width: 170px; }
   #vtaNumeroFacturaInput { letter-spacing: -0.5px; padding-left: 8px !important; padding-right: 6px !important; }
   @media (min-width: 351px) { #ventasList .entry-amount, #gastosList .entry-amount { white-space: nowrap; } }
-  @media (max-width: 350px) { .lista-tools select { width: 104px; } #ventasList .client-row > div { min-width: 0; } }
+  @media (max-width: 350px) { #ventasList .client-row > div { min-width: 0; } }
   .lista-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .periodo-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .periodo-fila { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .periodo-nav { display: flex; align-items: center; margin-left: -8px; }
   .periodo-nav button {
-    width: 40px; height: 36px; border: none; background: none; color: var(--rose-deep); font-size: 24px; line-height: 1;
+    width: 32px; height: 38px; border: none; background: none; color: var(--rose-deep); font-size: 24px; line-height: 1;
     cursor: pointer; font-family: var(--font-sans); padding: 0;
   }
   .periodo-nav span { font-size: 14px; color: var(--ink); }
   .periodo-nav span::first-letter { text-transform: uppercase; }
   #movsListCard { padding-top: 14px; }
   #movsListCard .balance-figure { padding: 0 2px 4px; }
-  .lista-tools { display: flex; gap: 8px; margin-top: 12px; }
-  .lista-tools .search-wrap { flex: 1; min-width: 0; margin-top: 0; }
-  .lista-tools select {
-    flex-shrink: 0; width: 122px; font-family: var(--font-sans); font-size: 13px; padding: 8px 6px;
-    border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+
+  /* Lupa y orden: mismo formato y lugar (arriba a la derecha del listado) en todas las pestañas */
+  .lt { display: flex; align-items: center; gap: 2px; margin-left: auto; margin-right: -8px; flex-shrink: 0; }
+  .lt-btn, label.lt-btn {
+    position: relative; width: 38px; height: 38px; margin: 0; padding: 0; border: none; border-radius: 50%; background: transparent;
+    color: var(--ink-soft); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
   }
+  .lt-btn.on { background: var(--rose-wash); color: var(--rose-deep); }
+  .lt-btn:focus-within { outline: 2px solid var(--rose); outline-offset: -2px; }
+  .lt-btn select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; border: none; }
+  .lt-search { position: relative; margin: 8px 0 10px; }
+  .lt-search input { padding: 9px 42px 9px 13px; border-radius: 20px; }
+  .lt-search button { position: absolute; right: 2px; top: 0; bottom: 0; width: 40px; border: none; background: none; color: var(--ink-soft); font-size: 20px; cursor: pointer; }
+  .list-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .list-head h2.section-title { margin: 0; }
+  .alta-linea { display: flex; gap: 8px; margin-bottom: 12px; }
+  .alta-linea input { flex: 1; min-width: 0; }
+  .alta-linea .btn-secondary { width: auto; margin: 0; padding: 0 16px; flex-shrink: 0; }
+  .btn-alta { width: auto !important; margin: 0 !important; padding: 9px 16px !important; font-size: 13.5px !important; border-radius: 20px !important; }
+
+  .pager { display: flex; justify-content: center; align-items: center; gap: 2px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .pager button, .pager span { min-width: 34px; height: 38px; padding: 0 4px; border: none; background: none; border-radius: 19px; color: var(--ink-soft); font-family: var(--font-sans); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .pager span { min-width: 16px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .pager button { cursor: pointer; }
+  .pager button.flecha { font-size: 22px; color: var(--rose-deep); line-height: 1; }
+  .pager button:disabled { opacity: .3; cursor: default; }
+  .pager button.actual { background: var(--rose-wash); color: var(--rose-deep); font-weight: 600; }
+  .paginada { scroll-margin-top: calc(64px + env(safe-area-inset-top)); }
+  .paginada > .pg-primera { border-top: none !important; }
+
+  .monto-toca { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  .balance-figure .amount.largo { font-size: 31px; }
+  .balance-figure .amount.muy-largo { font-size: 26px; }
+  .balance-figure .amount { white-space: nowrap; }
+  #cajaEfectivoCard .amount { font-size: 32px; }
+  #cajaEfectivoCard .amount.largo { font-size: 26px; }
+  #cajaEfectivoCard .amount.muy-largo { font-size: 22px; }
+  @media (max-width: 350px) { #cajaEfectivoCard .amount { font-size: 25px; } #cajaEfectivoCard .amount.largo { font-size: 20px; } #cajaEfectivoCard .amount.muy-largo { font-size: 18px; } }
+  #movsListCard .balance-figure { margin-top: 4px; }
+  #cajaEfectivoCard .round-plus { flex-shrink: 0; }
+  .round-plus svg { display: block; }
+  .round-plus.banco { color: var(--rose-deep); margin-left: 2px; }
+
+  .bk-fila {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 4px; border: none; border-top: 1px solid var(--line);
+    background: none; color: var(--ink); font-family: var(--font-sans); text-align: left; cursor: pointer;
+  }
+  .bk-fila:first-child { border-top: none; }
+  .bk-fila .d { flex: 1; min-width: 0; }
+  .bk-fila .k { display: block; font-size: 11.5px; color: var(--ink-soft); }
+  .bk-fila .v { display: block; font-size: 15px; margin-top: 1px; overflow-wrap: anywhere; }
+  .bk-fila .c { flex-shrink: 0; font-size: 12px; color: var(--ink-soft); display: inline-flex; }
+  .bk-fila.ok .c { color: var(--sage); font-weight: 600; }
 
   .vta-sug { list-style: none; margin: 4px 0 6px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; max-height: 210px; overflow-y: auto; }
   .vta-sug li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
@@ -680,7 +721,17 @@
     </section>
 
     <section class="card">
-      <h2 class="section-title">Movimientos</h2>
+      <div class="list-head">
+        <h2 class="section-title">Movimientos</h2>
+        <div class="lt">
+          <button type="button" class="lt-btn" data-lupa="saldoSearch" aria-label="Buscar" title="Buscar" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.2" y2="16.2"></line></svg></button>
+          <label class="lt-btn" title="Ordenar por"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"></path></svg><select id="saldoSort" aria-label="Ordenar por"><option value="reciente">Más reciente</option><option value="antiguo">Más antiguo</option><option value="mayor">Mayor monto</option><option value="menor">Menor monto</option></select></label>
+        </div>
+      </div>
+      <div class="lt-search" id="saldoSearchRow" style="display:none;">
+        <input type="text" id="saldoSearch" placeholder="Detalle o monto" aria-label="Buscar" autocomplete="off" enterkeyhint="search">
+        <button type="button" data-lupa-cerrar="saldoSearch" aria-label="Cerrar búsqueda">&times;</button>
+      </div>
       <ul class="ledger" id="saldoList"></ul>
       <div class="empty-state" id="saldoEmpty">Todavía no hay movimientos.</div>
     </section>
@@ -732,19 +783,20 @@
     </section>
 
     <section class="card" id="pedidosListCard">
-      <h2 class="section-title">Pedidos</h2>
+      <div class="list-head">
+        <h2 class="section-title">Pedidos</h2>
+        <div class="lt">
+          <button type="button" class="lt-btn" data-lupa="pedSearch" aria-label="Buscar" title="Buscar" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.2" y2="16.2"></line></svg></button>
+          <label class="lt-btn" title="Ordenar por"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"></path></svg><select id="pedSort" aria-label="Ordenar por"><option value="antiguo">Más antiguo</option><option value="reciente">Más reciente</option><option value="mayor">Mayor saldo</option><option value="menor">Menor saldo</option></select></label>
+        </div>
+      </div>
+      <div class="lt-search" id="pedSearchRow" style="display:none;">
+        <input type="text" id="pedSearch" placeholder="Clienta, detalle o número" aria-label="Buscar" autocomplete="off" enterkeyhint="search">
+        <button type="button" data-lupa-cerrar="pedSearch" aria-label="Cerrar búsqueda">&times;</button>
+      </div>
       <div class="subtabs">
         <button type="button" class="subtab active" id="pedTabPendientes">Pendientes</button>
         <button type="button" class="subtab" id="pedTabRetirados">Retirados</button>
-      </div>
-      <div class="sort-row">
-        <label for="pedSort" class="sort-label">Ordenar por</label>
-        <select id="pedSort">
-          <option value="antiguo">Más antiguo</option>
-          <option value="reciente">Más reciente</option>
-          <option value="mayor">Mayor saldo</option>
-          <option value="menor">Menor saldo</option>
-        </select>
       </div>
       <div style="margin-top: 10px;">
         <div id="pedidosList"></div>
@@ -816,10 +868,17 @@
       </div>
 
       <div id="invProductos">
-        <div class="inv-top">
-          <input type="text" id="invSearch" placeholder="Buscar por nombre o código" autocomplete="off">
-          <button class="btn-primary" id="invNuevo">+ Producto</button>
+        <div class="list-head" style="margin:12px 0 0;">
+          <button class="btn-primary btn-alta" id="invNuevo">+ Producto</button>
+          <div class="lt">
+          <button type="button" class="lt-btn" data-lupa="invSearch" aria-label="Buscar" title="Buscar" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.2" y2="16.2"></line></svg></button>
+          <label class="lt-btn" title="Ordenar por"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"></path></svg><select id="invSort" aria-label="Ordenar por"><option value="nombre">Nombre (A-Z)</option><option value="masstock">Más stock</option><option value="menosstock">Menos stock</option><option value="mayor">Mayor precio</option><option value="menor">Menor precio</option></select></label>
         </div>
+        </div>
+        <div class="lt-search" id="invSearchRow" style="display:none;">
+        <input type="text" id="invSearch" placeholder="Nombre, código o categoría" aria-label="Buscar" autocomplete="off" enterkeyhint="search">
+        <button type="button" data-lupa-cerrar="invSearch" aria-label="Cerrar búsqueda">&times;</button>
+      </div>
         <div class="inv-chips" id="invFiltro">
           <button type="button" data-f="todo">Todo</button>
           <button type="button" data-f="bajo">Stock bajo</button>
@@ -847,26 +906,24 @@
 
   <section id="view-clientas" class="view">
     <section class="card" id="clientesListCard">
-      <h2 class="section-title">Deudoras</h2>
-      <label for="nuevaClienta">Agregar clienta</label>
-      <input type="text" id="nuevaClienta" placeholder="Nombre de la clienta">
-      <button class="btn-secondary" id="addClienta">Agregar</button>
-      <div class="subtabs" style="margin-top:16px;">
+      <div class="list-head">
+        <h2 class="section-title">Deudoras</h2>
+        <div class="lt">
+          <button type="button" class="lt-btn" data-lupa="clientSearch" aria-label="Buscar" title="Buscar" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.2" y2="16.2"></line></svg></button>
+          <label class="lt-btn" title="Ordenar por"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"></path></svg><select id="clientSort" aria-label="Ordenar por"><option value="antiguo">Debe hace más tiempo</option><option value="reciente">Debe desde hace menos</option><option value="mayor">Mayor deuda</option><option value="menor">Menor deuda</option></select></label>
+        </div>
+      </div>
+      <div class="lt-search" id="clientSearchRow" style="display:none;">
+        <input type="text" id="clientSearch" placeholder="Buscar clienta" aria-label="Buscar" autocomplete="off" enterkeyhint="search">
+        <button type="button" data-lupa-cerrar="clientSearch" aria-label="Cerrar búsqueda">&times;</button>
+      </div>
+      <div class="alta-linea">
+        <input type="text" id="nuevaClienta" placeholder="Nueva clienta" aria-label="Agregar clienta">
+        <button class="btn-secondary" id="addClienta">Agregar</button>
+      </div>
+      <div class="subtabs">
         <button type="button" class="subtab active" id="clientTabPendientes">Pendientes</button>
         <button type="button" class="subtab" id="clientTabCobrados">Cobrados</button>
-      </div>
-      <div class="search-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="clientSearch" placeholder="Buscar clienta">
-      </div>
-      <div class="sort-row">
-        <label for="clientSort" class="sort-label">Ordenar por</label>
-        <select id="clientSort">
-          <option value="antiguo">Debe hace más tiempo</option>
-          <option value="reciente">Debe desde hace menos</option>
-          <option value="mayor">Mayor deuda</option>
-          <option value="menor">Menor deuda</option>
-        </select>
       </div>
       <div style="margin-top: 10px;">
         <div id="clientList"></div>
@@ -915,7 +972,8 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="amount neutral" id="cajaEfectivoAmount">Gs. 0</div>
-          <button type="button" id="cajaMenuBtn" class="round-plus" aria-label="Movimientos de caja" title="Entró / salió / depositar">+</button>
+          <button type="button" id="cajaMenuBtn" class="round-plus" aria-label="Movimientos de caja" title="Entró / salió / depositar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 1.5v11M1.5 7h11"></path></svg></button>
+          <button type="button" id="bancoBtn" class="round-plus banco" aria-label="Datos bancarios" title="Datos bancarios"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7 12 2.5 16.5 7M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg></button>
         </div>
         <div id="cajaDesglose" class="venta-desglose" style="display:none; max-width:none;">
           <div class="calc-row"><span>Efectivo (sin depositar)</span><span class="val" id="cajaEfectivoSolo">Gs. 0</span></div>
@@ -1016,15 +1074,25 @@
           <button type="button" data-tipo="ventas" class="active">Ventas</button>
           <button type="button" data-tipo="gastos">Gastos</button>
         </div>
-        <div class="pill-switch soft" id="listaPeriodoSwitch" role="group" aria-label="Período">
-          <button type="button" data-periodo="mes" class="active">Mes</button>
-          <button type="button" data-periodo="anio">Año</button>
+        <div class="lt">
+          <button type="button" class="lt-btn" data-lupa="ventaSearch" aria-label="Buscar" title="Buscar" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.2" y2="16.2"></line></svg></button>
+          <label class="lt-btn" title="Ordenar por"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"></path></svg><select id="ventaSort" aria-label="Ordenar por"><option value="reciente">Más reciente</option><option value="antiguo">Más antiguo</option><option value="mayor">Mayor monto</option><option value="menor">Menor monto</option></select></label>
         </div>
       </div>
+      <div class="lt-search" id="ventaSearchRow" style="display:none;">
+        <input type="text" id="ventaSearch" placeholder="Buscar" aria-label="Buscar" autocomplete="off" enterkeyhint="search">
+        <button type="button" data-lupa-cerrar="ventaSearch" aria-label="Cerrar búsqueda">&times;</button>
+      </div>
+      <div class="periodo-fila">
       <div class="periodo-nav">
         <button type="button" id="periodoPrev" aria-label="Período anterior">‹</button>
         <span id="periodoLabel" aria-live="polite"></span>
         <button type="button" id="periodoNext" aria-label="Período siguiente">›</button>
+      </div>
+        <div class="pill-switch soft" id="listaPeriodoSwitch" role="group" aria-label="Período">
+          <button type="button" data-periodo="mes" class="active">Mes</button>
+          <button type="button" data-periodo="anio">Año</button>
+        </div>
       </div>
       <div class="balance-figure">
         <div style="display:flex; align-items:center; gap:6px;">
@@ -1053,18 +1121,6 @@
           <div class="calc-row"><span>Por transferencia</span><span class="val" id="gastoTransf">Gs. 0</span></div>
           <div class="calc-row"><span>Pagó Romi</span><span class="val" id="gastoRomi">Gs. 0</span></div>
         </div>
-      </div>
-      <div class="lista-tools">
-        <div class="search-wrap">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="ventaSearch" placeholder="Buscar" aria-label="Buscar">
-        </div>
-        <select id="ventaSort" aria-label="Ordenar por">
-          <option value="reciente">Más reciente</option>
-          <option value="antiguo">Más antiguo</option>
-          <option value="mayor">Mayor monto</option>
-          <option value="menor">Menor monto</option>
-        </select>
       </div>
       <div style="margin-top: 10px;">
         <div id="ventasList"></div>
@@ -1344,6 +1400,16 @@
     <label style="display:flex; align-items:center; gap:8px; margin-top:14px;"><input type="checkbox" id="vrActivo" style="width:18px; height:18px; margin:0; accent-color: var(--rose-deep);"> Activa</label>
     <button class="btn-primary" id="vrGuardar" style="margin-top:16px;">Guardar</button>
     <button class="btn-delete" id="vrEliminar" style="display:none;">Eliminar variante</button>
+  </div>
+</dialog>
+
+<dialog id="bancoDialog" class="inv-dlg">
+  <div class="dwrap">
+    <button class="close-x" data-close="bancoDialog" aria-label="Cerrar">&times;</button>
+    <h3>Datos bancarios</h3>
+    <p class="note">Tocá una línea para copiarla.</p>
+    <div id="bancoFilas"></div>
+    <button type="button" class="btn-primary" id="bancoCopiarTodo">Copiar todo</button>
   </div>
 </dialog>
 
@@ -1901,22 +1967,29 @@
     var whoEl = document.getElementById('saldoWho');
     var amtEl = document.getElementById('saldoAmount');
     amtEl.classList.remove('clay','sage','neutral');
-    if (balance > 0){ whoEl.textContent = 'Dara le debe a Romi'; amtEl.textContent = fmt(balance); amtEl.classList.add('clay'); }
-    else if (balance < 0){ whoEl.textContent = 'Romi le debe a Dara'; amtEl.textContent = fmt(-balance); amtEl.classList.add('sage'); }
-    else { whoEl.textContent = 'Están al día'; amtEl.textContent = fmt(0); amtEl.classList.add('neutral'); }
+    if (balance > 0){ whoEl.textContent = 'Dara le debe a Romi'; ponerMonto(amtEl, balance); amtEl.classList.add('clay'); }
+    else if (balance < 0){ whoEl.textContent = 'Romi le debe a Dara'; ponerMonto(amtEl, -balance); amtEl.classList.add('sage'); }
+    else { whoEl.textContent = 'Están al día'; ponerMonto(amtEl, 0); amtEl.classList.add('neutral'); }
 
     var list = document.getElementById('saldoList');
     var empty = document.getElementById('saldoEmpty');
     list.innerHTML = '';
-    if (state.movimientos.length === 0){ empty.style.display = 'block'; return; }
-    empty.style.display = 'none';
 
     var running = 0;
     var withRunning = state.movimientos.map(function(m){
       running += m.monto;
       return { m: m, bal: running };
     });
-    withRunning.slice().reverse().forEach(function(item){
+    // Se busca y ordena después de calcular el saldo acumulado, así cada fila conserva el suyo.
+    var q = leerBusqueda('saldoSearch'), orden = leerOrden('dara_saldo_sort', 'reciente');
+    marcarOrden('saldoSort', orden);
+    var visibles = withRunning.filter(function(x){ return coincide(q, x.m.desc, x.m.monto); });
+    if (orden !== 'antiguo') visibles.reverse();
+    if (orden === 'mayor') visibles.sort(function(a, b){ return Math.abs(b.m.monto) - Math.abs(a.m.monto); });
+    if (orden === 'menor') visibles.sort(function(a, b){ return Math.abs(a.m.monto) - Math.abs(b.m.monto); });
+    empty.style.display = visibles.length ? 'none' : 'block';
+    empty.textContent = q ? 'No se encontró nada con esa búsqueda.' : 'Todavía no hay movimientos.';
+    visibles.forEach(function(item){
       var m = item.m;
       var li = document.createElement('li');
       var left = document.createElement('div'); left.className = 'entry-left';
@@ -1995,7 +2068,10 @@
       li.appendChild(left); li.appendChild(right);
       list.appendChild(li);
     });
+    paginar(list, 'saldo', q + '|' + orden);
   }
+  document.getElementById('saldoSearch').addEventListener('input', renderSaldo);
+  document.getElementById('saldoSort').addEventListener('change', function(){ guardarOrden('dara_saldo_sort', this.value); renderSaldo(); });
 
   document.getElementById('addSaldo').addEventListener('click', function(){
     var descEl = document.getElementById('saldoDesc');
@@ -2008,6 +2084,7 @@
     state.movimientos.push(nuevoMov);
     saldoEsLiquidacion = false;
     saldoTipo = '';
+    irAPrimeraPagina('saldo');
     save(); renderSaldo();
     descEl.value = ''; montoEl.value = '';
     // Un pago de DARA a Romi sale de la caja automáticamente (banco por defecto), para no registrarlo dos veces.
@@ -2272,6 +2349,8 @@
     renderPedidosList();
   });
 
+  document.getElementById('pedSearch').addEventListener('input', renderPedidosList);
+
   function refreshPedNumeroSuggestion(){
     var el = document.getElementById('pedNumero');
     if (document.activeElement === el || el.value.trim()) return;
@@ -2290,18 +2369,21 @@
     wrap.innerHTML = '';
 
     var mode = getPedSort();
-    var sortSel = document.getElementById('pedSort');
-    if (sortSel.value !== mode) sortSel.value = mode;
+    marcarOrden('pedSort', mode);
+    var q = leerBusqueda('pedSearch');
 
     var filtrados = state.pedidos.filter(function(p){
-      return pedidosListMode === 'retirados' ? p.estado === 'retirado' : p.estado !== 'retirado';
+      if ((p.estado === 'retirado') !== (pedidosListMode === 'retirados')) return false;
+      return coincide(q, [p.cliente, p.detalle, p.numero, '#' + String(p.numeroInterno || 0).padStart(2, '0')].join(' '), p.total);
     });
+    var firma = q + '|' + mode + '|' + pedidosListMode;
 
     if (filtrados.length === 0){
       empty.style.display = 'block';
-      empty.textContent = pedidosListMode === 'retirados'
+      empty.textContent = q ? 'No se encontró nada con esa búsqueda.' : (pedidosListMode === 'retirados'
         ? 'Todavía no hay pedidos retirados.'
-        : 'Todavía no cargaste ningún pedido.';
+        : 'Todavía no cargaste ningún pedido.');
+      paginar(wrap, 'pedidos', firma);
       return;
     }
     empty.style.display = 'none';
@@ -2337,6 +2419,7 @@
       row.addEventListener('click', function(){ openPedido(p.id); });
       wrap.appendChild(row);
     });
+    paginar(wrap, 'pedidos', firma);
   }
 
   function openPedido(id){
@@ -2605,7 +2688,7 @@
 
   var clientSearchQ = '';
   document.getElementById('clientSearch').addEventListener('input', function(){
-    clientSearchQ = this.value.trim().toLowerCase();
+    clientSearchQ = normTxt(this.value.trim());
     renderClientList();
   });
 
@@ -2621,8 +2704,8 @@
     wrap.innerHTML = '';
 
     var mode = getClientSort();
-    var sortSel = document.getElementById('clientSort');
-    if (sortSel.value !== mode) sortSel.value = mode;
+    marcarOrden('clientSort', mode);
+    var firma = clientSearchQ + '|' + mode + '|' + clientListMode;
 
     var withInfo = state.clientas
       .map(function(c){ return { kind: 'clienta', id: c.id, nombre: c.nombre, bal: clientBalance(c), oldest: oldestChargeDate(c) }; })
@@ -2639,7 +2722,7 @@
     }
 
     if (clientSearchQ) {
-      withInfo = withInfo.filter(function(item){ return (item.nombre || '').toLowerCase().indexOf(clientSearchQ) !== -1; });
+      withInfo = withInfo.filter(function(item){ return coincide(clientSearchQ, item.nombre); });
     }
 
     if (withInfo.length === 0){
@@ -2647,6 +2730,7 @@
       empty.textContent = clientSearchQ
         ? 'No se encontraron clientas con esa búsqueda.'
         : (clientListMode === 'pendientes' ? 'No hay clientas con saldo pendiente.' : 'Todavía no hay clientas cobradas.');
+      paginar(wrap, 'deudoras', firma);
       return;
     }
     empty.style.display = 'none';
@@ -2693,6 +2777,7 @@
       });
       wrap.appendChild(row);
     });
+    paginar(wrap, 'deudoras', firma);
   }
   document.getElementById('clientSort').addEventListener('change', function(){
     setClientSort(this.value);
@@ -2839,7 +2924,7 @@
     list.innerHTML = '';
     if (c.movimientos.length === 0){
       var e = document.createElement('div'); e.className = 'empty-state'; e.textContent = 'Todavía no hay movimientos con esta clienta.';
-      list.appendChild(e); return;
+      list.appendChild(e); paginar(list, 'historial', c.id); return;
     }
     var running = 0;
     var withRunning = c.movimientos.map(function(m){ running += m.monto; return { m: m, bal: running }; });
@@ -2886,6 +2971,7 @@
       li.appendChild(left); li.appendChild(right);
       list.appendChild(li);
     });
+    paginar(list, 'historial', c.id);
   }
 
   document.getElementById('addClientMov').addEventListener('click', function(){
@@ -3189,6 +3275,7 @@
         syncVentaInv(v.id, fecha, items);
       }
     } else {
+      irAPrimeraPagina('ventas');
       var newVentaId = uid();
       // Toda venta nueva arranca sin ninguna etiqueta de facturación — solo si se
       // tilda "A facturar" aparece luego en la lista como "pendiente facturar".
@@ -3284,7 +3371,7 @@
     document.querySelectorAll('#listaPeriodoSwitch button').forEach(function(b){ b.classList.toggle('active', b.dataset.periodo === listaPeriodo); });
     document.getElementById('periodoLabel').textContent = listaPeriodo === 'anio' ? String(periodoSel.getFullYear()) : ventaMesLabel(periodoSel);
     document.getElementById('ventaSearch').placeholder = ventas ? 'Clienta o detalle' : 'Detalle';
-    document.getElementById('ventaSort').value = getVentaSort();
+    marcarOrden('ventaSort', getVentaSort());
     var abierto = document.getElementById('listaDesgloseToggle').classList.contains('open');
     document.getElementById('ventaDesglose').style.display = abierto && ventas ? 'block' : 'none';
     document.getElementById('gastoDesglose').style.display = abierto && !ventas ? 'block' : 'none';
@@ -3292,8 +3379,9 @@
     document.getElementById('gastosList').style.display = ventas ? 'none' : '';
     var amt = document.getElementById('listaTotal');
     amt.classList.toggle('rose', ventas); amt.classList.toggle('clay', !ventas);
-    if (ventas) { renderVentasList(); renderVentaTotalMes(); } else renderGastosList();
+    renderVentasList(); renderVentaTotalMes(); renderGastosList();
   }
+  function firmaLista(){ return [ventaSearchQ, getVentaSort(), listaPeriodo, periodoSel.getFullYear(), listaPeriodo === 'mes' ? periodoSel.getMonth() : ''].join('|'); }
   function mostrarEnLista(tipo){ if (listaTipo !== tipo) { listaTipo = tipo; renderListaCaja(); } }
   function mostrarVacio(hay, texto){
     var empty = document.getElementById('listaEmpty');
@@ -3308,7 +3396,7 @@
     var facturadas = ventasMes.filter(function(v){ return v.aFacturar; }).reduce(function(s, v){ return s + (v.monto || 0); }, 0);
     var sinFacturar = ventasMes.filter(function(v){ return !v.aFacturar; }).reduce(function(s, v){ return s + (v.monto || 0); }, 0);
     var hayPendientes = ventasMes.some(function(v){ return v.aFacturar && !v.facturado; });
-    if (listaTipo === 'ventas') document.getElementById('listaTotal').textContent = fmt(total);
+    if (listaTipo === 'ventas') ponerMonto(document.getElementById('listaTotal'), total);
     document.getElementById('ventaTotalFacturadas').textContent = fmt(facturadas);
     document.getElementById('ventaTotalSinFacturar').textContent = fmt(sinFacturar);
     document.getElementById('ventaWarnBtn').style.display = hayPendientes ? 'flex' : 'none';
@@ -3351,7 +3439,7 @@
   document.getElementById('periodoPrev').addEventListener('click', function(){ moverPeriodo(-1); });
   document.getElementById('periodoNext').addEventListener('click', function(){ moverPeriodo(1); });
   document.getElementById('ventaSearch').addEventListener('input', function(){
-    ventaSearchQ = this.value.trim().toLowerCase();
+    ventaSearchQ = normTxt(this.value.trim());
     renderListaCaja();
   });
   document.getElementById('ventaSort').addEventListener('change', function(){
@@ -3366,7 +3454,7 @@
 
     var filtradas = state.ventas.filter(function(v){
       if (!enPeriodo(v)) return false;
-      return !ventaSearchQ || ((v.cliente || '') + ' ' + (v.detalle || '')).toLowerCase().indexOf(ventaSearchQ) !== -1;
+      return coincide(ventaSearchQ, [v.cliente, v.detalle, v.numeroFactura, '#' + String(v.numeroInterno || 0).padStart(2, '0')].join(' '), v.monto);
     });
     if (listaTipo === 'ventas') mostrarVacio(filtradas.length, 'No hay ventas en este período.');
     ordenarLista(filtradas);
@@ -3414,6 +3502,8 @@
       row.appendChild(left); row.appendChild(right);
       wrap.appendChild(row);
     });
+    paginar(wrap, 'ventas', firmaLista());
+    if (listaTipo !== 'ventas') wrap.nextElementSibling.style.display = 'none';
   }
 
   document.getElementById('btnGuardarFacturaInicio').addEventListener('click', function(){
@@ -3486,7 +3576,7 @@
   function renderCaja(){
     var cj = calcCaja(), total = cj.total;
     var amtEl = document.getElementById('cajaEfectivoAmount');
-    amtEl.textContent = fmt(total);
+    ponerMonto(amtEl, total);
     amtEl.classList.remove('clay', 'sage', 'neutral');
     amtEl.classList.add(total > 0 ? 'sage' : (total < 0 ? 'clay' : 'neutral'));
     document.getElementById('cajaEfectivoSolo').textContent = fmt(cj.ef);
@@ -3515,7 +3605,158 @@
       li.appendChild(left); li.appendChild(right);
       list.appendChild(li);
     });
+    paginar(list, 'cajaMovs', '');
   }
+
+  /* ---------- Listados: páginas, lupa y orden (igual en todas las pestañas) ---------- */
+  var FILAS_POR_PAGINA = 10;
+  var paginas = {};
+  function irAPrimeraPagina(clave){ if (paginas[clave]) paginas[clave].n = 1; }
+  // Muestra de a 10 filas de una lista ya armada. Si cambia la "firma" (búsqueda, orden, filtro) vuelve a la página 1.
+  function paginar(list, clave, firma){
+    var st = paginas[clave] || (paginas[clave] = { n: 1, firma: firma });
+    if (st.firma !== firma) { st.firma = firma; st.n = 1; }
+    var filas = Array.prototype.slice.call(list.children);
+    var total = Math.max(1, Math.ceil(filas.length / FILAS_POR_PAGINA));
+    var nav = list.nextElementSibling;
+    if (!nav || !nav.classList.contains('pager')) {
+      nav = document.createElement('div'); nav.className = 'pager';
+      nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'Páginas');
+      list.insertAdjacentElement('afterend', nav);
+    }
+    list.classList.add('paginada');
+    function boton(txt, n, cls, rotulo){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = txt;
+      if (cls) b.className = cls;
+      b.setAttribute('aria-label', rotulo || ('Página ' + n));
+      if (cls === 'actual') b.setAttribute('aria-current', 'page');
+      b.disabled = n < 1 || n > total;
+      b.addEventListener('click', function(){
+        if (n === st.n) return;
+        st.n = n; pintar(); list.scrollIntoView({ block: 'start' });
+      });
+      nav.appendChild(b);
+    }
+    function pintar(){
+      st.n = Math.min(Math.max(1, st.n), total);
+      var desde = (st.n - 1) * FILAS_POR_PAGINA;
+      filas.forEach(function(f, i){
+        f.style.display = (i >= desde && i < desde + FILAS_POR_PAGINA) ? '' : 'none';
+        f.classList.toggle('pg-primera', i === desde);
+      });
+      nav.innerHTML = '';
+      nav.style.display = total > 1 ? '' : 'none';
+      if (total <= 1) return;
+      var nums = [], c = st.n;
+      for (var i = 1; i <= total; i++) {
+        var cerca = c <= 3 ? i <= 4 : (c >= total - 2 ? i >= total - 3 : i === c);
+        if (total <= 6 || i === 1 || i === total || cerca) nums.push(i);
+      }
+      boton('‹', c - 1, 'flecha', 'Página anterior');
+      nums.forEach(function(n, i){
+        if (i && n - nums[i - 1] > 1) { var p = document.createElement('span'); p.textContent = '…'; nav.appendChild(p); }
+        boton(String(n), n, n === c ? 'actual' : '');
+      });
+      boton('›', c + 1, 'flecha', 'Página siguiente');
+    }
+    pintar();
+  }
+
+  // ¿El texto o el monto coinciden con lo buscado? Sin distinguir mayúsculas ni tildes.
+  function coincide(q, texto, monto){
+    if (!q) return true;
+    if (normTxt(texto).indexOf(q) !== -1) return true;
+    var num = q.replace(/[.\s]/g, '');
+    return monto != null && /^\d{3,}$/.test(num) && String(Math.round(Math.abs(monto))).indexOf(num) !== -1;
+  }
+  function leerBusqueda(id){ return normTxt(document.getElementById(id).value.trim()); }
+  function leerOrden(clave, def){ try { return localStorage.getItem(clave) || def; } catch(e){ return def; } }
+  function guardarOrden(clave, v){ try { localStorage.setItem(clave, v); } catch(e){} }
+  // El ícono queda rosado cuando el orden no es el habitual (la primera opción).
+  function marcarOrden(id, valor){
+    var sel = document.getElementById(id);
+    sel.value = valor;
+    if (sel.selectedIndex < 0) sel.selectedIndex = 0;
+    sel.parentNode.classList.toggle('on', sel.selectedIndex > 0);
+  }
+  function lupa(id, abrir){
+    var input = document.getElementById(id), btn = document.querySelector('[data-lupa="' + id + '"]');
+    document.getElementById(id + 'Row').style.display = abrir ? '' : 'none';
+    btn.classList.toggle('on', abrir);
+    btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    if (abrir) input.focus();
+    else if (input.value) { input.value = ''; input.dispatchEvent(new Event('input')); }
+  }
+  document.querySelectorAll('[data-lupa]').forEach(function(b){
+    b.addEventListener('click', function(){ lupa(b.dataset.lupa, b.getAttribute('aria-expanded') !== 'true'); });
+  });
+  document.querySelectorAll('[data-lupa-cerrar]').forEach(function(b){
+    b.addEventListener('click', function(){ lupa(b.dataset.lupaCerrar, false); });
+  });
+
+  // Tocar el monto hace lo mismo que tocar la flechita.
+  [['cajaEfectivoAmount', 'cajaDesgloseToggle'], ['listaTotal', 'listaDesgloseToggle']].forEach(function(x){
+    var monto = document.getElementById(x[0]);
+    monto.classList.add('monto-toca');
+    monto.addEventListener('click', function(){ document.getElementById(x[1]).click(); });
+  });
+  function ponerMonto(el, n){
+    var t = fmt(n);
+    el.textContent = t;
+    el.classList.toggle('largo', t.length > 11 && t.length <= 14);
+    el.classList.toggle('muy-largo', t.length > 14);
+  }
+
+  /* ---------- Datos bancarios ---------- */
+  var BANCO = [
+    ['Entidad', 'Banco Nacional de Fomento (BNF)'],
+    ['Tipo', 'Caja de Ahorro Guaraníes'],
+    ['Alias RUC', '80144239-7'],
+    ['Nro. de cuenta', '012-00-1238334'],
+    ['Razón Social', 'DARA E.A.S.'],
+    ['RUC', '80144239-7'],
+    ['Correo', 'daraboutiquepy@gmail.com']
+  ];
+  // En el texto completo el alias va entre asteriscos: WhatsApp lo muestra en negrita.
+  function bancoTodo(){
+    return BANCO.map(function(x){ var l = x[0] + ': ' + x[1]; return x[0] === 'Alias RUC' ? '*' + l + '*' : l; }).join('\n');
+  }
+  // Una línea copia solo el dato, listo para pegar en el banco. El RUC va con la razón social.
+  function bancoTexto(x){ return x[0] === 'RUC' ? 'Razón Social: DARA E.A.S.\nRUC: ' + x[1] : x[1]; }
+  async function copiarTexto(txt){
+    try { await navigator.clipboard.writeText(txt); return true; } catch(e){}
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.readOnly = true; ta.style.cssText = 'position:fixed; top:0; left:0; opacity:0;';
+    document.getElementById('bancoDialog').appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, txt.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){}
+    ta.remove();
+    return ok;
+  }
+  var ICO_COPIAR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>';
+  BANCO.forEach(function(x){
+    var b = el('button', 'bk-fila'); b.type = 'button';
+    var d = el('span', 'd'); d.appendChild(el('span', 'k', x[0])); d.appendChild(el('span', 'v', x[1]));
+    var c = el('span', 'c'); c.innerHTML = ICO_COPIAR;
+    b.appendChild(d); b.appendChild(c);
+    var t = null;
+    b.addEventListener('click', async function(){
+      var ok = await copiarTexto(bancoTexto(x));
+      c.textContent = ok ? (x[0] === 'RUC' ? 'Razón social y RUC ✓' : 'Copiado ✓') : 'No se pudo copiar';
+      b.classList.toggle('ok', ok);
+      clearTimeout(t); t = setTimeout(function(){ c.innerHTML = ICO_COPIAR; b.classList.remove('ok'); }, 1600);
+    });
+    document.getElementById('bancoFilas').appendChild(b);
+  });
+  var bancoTodoTimer = null;
+  document.getElementById('bancoCopiarTodo').addEventListener('click', async function(){
+    var b = this, ok = await copiarTexto(bancoTodo());
+    b.textContent = ok ? 'Copiado ✓' : 'No se pudo copiar';
+    clearTimeout(bancoTodoTimer); bancoTodoTimer = setTimeout(function(){ b.textContent = 'Copiar todo'; }, 1600);
+  });
+  document.getElementById('bancoBtn').addEventListener('click', function(){ document.getElementById('bancoDialog').showModal(); });
+  document.getElementById('bancoDialog').addEventListener('click', function(ev){ if (ev.target === this) this.close(); });
 
   /* =====================  INVENTARIO  ===================== */
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -3634,6 +3875,7 @@
     b.addEventListener('click', function(){ invFilter = b.dataset.f; renderInvList(); });
   });
   $i('invSearch').addEventListener('input', renderInvList);
+  $i('invSort').addEventListener('change', function(){ guardarOrden('dara_inv_sort', this.value); renderInvList(); });
   document.querySelectorAll('[data-close]').forEach(function(b){
     b.addEventListener('click', function(){ $i(b.dataset.close).close(); });
   });
@@ -3650,11 +3892,20 @@
       if (invFilter === 'bajo' && !st.bajo) return false;
       if (invFilter === 'sin' && !st.sin) return false;
       return true;
-    }).sort(function(a, b){ return a.nombre.localeCompare(b.nombre); });
+    });
+    var orden = leerOrden('dara_inv_sort', 'nombre'), firma = q + '|' + invFilter + '|' + orden;
+    marcarOrden('invSort', orden);
+    var totalDe = {}; rows.forEach(function(p){ totalDe[p.id] = estadoStock(p, sm).total; });
+    rows.sort(function(a, b){
+      var d = orden === 'masstock' ? totalDe[b.id] - totalDe[a.id] : orden === 'menosstock' ? totalDe[a.id] - totalDe[b.id]
+        : orden === 'mayor' ? (b.precioVenta || 0) - (a.precioVenta || 0) : orden === 'menor' ? (a.precioVenta || 0) - (b.precioVenta || 0) : 0;
+      return d || a.nombre.localeCompare(b.nombre);
+    });
     var empty = $i('invEmpty');
     if (!rows.length) {
       empty.style.display = 'block';
       empty.textContent = state.productos.length ? 'No hay productos con ese filtro.' : 'Todavía no cargaste productos. Tocá "+ Producto" o importá un CSV desde Reportes.';
+      paginar(list, 'productos', firma);
       return;
     }
     empty.style.display = 'none';
@@ -3675,6 +3926,7 @@
       li.addEventListener('click', function(){ invDetailId = p.id; invShowTab(); window.scrollTo(0, 0); });
       list.appendChild(li);
     });
+    paginar(list, 'productos', firma);
   }
 
   /* --- detalle de producto --- */
@@ -3764,6 +4016,7 @@
       li.appendChild(l); li.appendChild(r); hl.appendChild(li);
     });
     box.appendChild(hl);
+    paginar(hl, 'prodMovs', p.id);
 
     var ac = el('button', 'btn-secondary', p.activo ? 'Desactivar producto' : 'Activar producto'); ac.type = 'button'; ac.style.marginTop = '18px';
     ac.addEventListener('click', function(){ p.activo = !p.activo; save(); renderProdDetail(); });
@@ -4102,6 +4355,7 @@
         rr.appendChild(el('div', 'sm', pctStr(repState.modo === 'margen' ? (r.venta > 0 ? gan / r.venta * 100 : 0) : (r.costo > 0 ? gan / r.costo * 100 : 0))));
         li.appendChild(l); li.appendChild(rr); ul.appendChild(li);
       });
+      paginar(ul, 'repVentas', JSON.stringify(repState));
     }
     ['rvDesde', 'rvHasta', 'rvQ', 'rvCat', 'rvFact'].forEach(function(id){
       $i(id).addEventListener(id === 'rvQ' ? 'input' : 'change', function(){
@@ -4154,6 +4408,7 @@
         li.addEventListener('click', function(){ invDetailId = r.p.id; invTab = 'productos'; invTabsSeg.set('productos'); invShowTab(); });
         ul.appendChild(li);
       });
+      paginar(ul, 'repStock', JSON.stringify(repState));
     }
     $i('rsQ').addEventListener('input', function(){ repState.qs = this.value; renderRows(); });
     $i('rsCat').addEventListener('change', function(){ repState.cats = this.value; renderRows(); });
@@ -4343,6 +4598,7 @@
       });
       r.appendChild(x); li.appendChild(l); li.appendChild(r); ul2.appendChild(li);
     });
+    paginar(ul2, 'cierres', '');
 
     var h3 = el('div', 'inv-h'); h3.appendChild(el('span', '', 'Proveedores')); box.appendChild(h3);
     var ul3 = el('ul', 'inv-list'); box.appendChild(ul3);
@@ -4500,6 +4756,7 @@
     } else {
       g = { id: uid(), fecha: fecha, desc: desc, monto: monto, formaPago: gastoFormaSeg.get(), saldoMovId: '', creadoPor: who() };
       state.gastos.push(g);
+      irAPrimeraPagina('gastos');
     }
     syncGastoSaldo(g);
     save();
@@ -4547,10 +4804,10 @@
     document.getElementById('gastoEfectivo').textContent = fmt(porForma('efectivo'));
     document.getElementById('gastoTransf').textContent = fmt(porForma('transferencia'));
     document.getElementById('gastoRomi').textContent = fmt(porForma('romi'));
-    if (listaTipo === 'gastos') document.getElementById('listaTotal').textContent = fmt(sumMonto(delPeriodo, function(){ return true; }));
+    if (listaTipo === 'gastos') ponerMonto(document.getElementById('listaTotal'), sumMonto(delPeriodo, function(){ return true; }));
 
     var filtrados = delPeriodo.filter(function(g){
-      return !ventaSearchQ || (g.desc || '').toLowerCase().indexOf(ventaSearchQ) !== -1;
+      return coincide(ventaSearchQ, g.desc, g.monto);
     });
     if (listaTipo === 'gastos') mostrarVacio(filtrados.length, 'No hay gastos en este período.');
     ordenarLista(filtrados);
@@ -4574,6 +4831,8 @@
       row.appendChild(left); row.appendChild(right);
       wrap.appendChild(row);
     });
+    paginar(wrap, 'gastos', firmaLista());
+    if (listaTipo !== 'gastos') wrap.nextElementSibling.style.display = 'none';
   }
 
   /* ---------- Backup / Configuración ---------- */
