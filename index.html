@@ -575,6 +575,40 @@
   #view-saldo > .card:first-child { padding-top: 14px; padding-bottom: 16px; }
   #view-saldo > .card:first-child label { margin-top: 9px; }
 
+  .pill-switch { display: inline-flex; flex-shrink: 0; padding: 3px; border-radius: 20px; background: var(--bg); border: 1px solid var(--line); }
+  .pill-switch button {
+    border: none; background: transparent; color: var(--ink-soft); font-family: var(--font-sans); font-size: 13px;
+    padding: 7px 14px; border-radius: 17px; cursor: pointer; line-height: 1.2; transition: background .15s, color .15s;
+  }
+  .pill-switch button.active { background: var(--rose-deep); color: #fff; font-weight: 600; }
+  .pill-switch.soft button { padding: 7px 12px; }
+  @media (max-width: 350px) { #view-ventas .form-head .pill-switch button, .pill-switch button, .pill-switch.soft button { padding: 7px 8px; } .date-pill { padding: 5px 8px !important; } }
+  .pill-switch.soft button.active { background: var(--rose-wash); color: var(--rose-deep); }
+  #view-ventas .form-head { margin-bottom: 10px; gap: 8px; }
+  #view-ventas .form-head .pill-switch button { padding: 7px 11px; }
+  #view-ventas .form-head .date-pill { padding: 5px 9px; }
+  #vtaFacturaExtra .inv-two input { padding-left: 9px; padding-right: 9px; }
+  #vtaFacturaExtra .inv-two:first-child > div:first-child { flex: 0 0 auto; width: 170px; }
+  #vtaNumeroFacturaInput { letter-spacing: -0.5px; padding-left: 8px !important; padding-right: 6px !important; }
+  @media (min-width: 351px) { #ventasList .entry-amount, #gastosList .entry-amount { white-space: nowrap; } }
+  @media (max-width: 350px) { .lista-tools select { width: 104px; } #ventasList .client-row > div { min-width: 0; } }
+  .lista-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .periodo-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .periodo-nav button {
+    width: 40px; height: 36px; border: none; background: none; color: var(--rose-deep); font-size: 24px; line-height: 1;
+    cursor: pointer; font-family: var(--font-sans); padding: 0;
+  }
+  .periodo-nav span { font-size: 14px; color: var(--ink); }
+  .periodo-nav span::first-letter { text-transform: uppercase; }
+  #movsListCard { padding-top: 14px; }
+  #movsListCard .balance-figure { padding: 0 2px 4px; }
+  .lista-tools { display: flex; gap: 8px; margin-top: 12px; }
+  .lista-tools .search-wrap { flex: 1; min-width: 0; margin-top: 0; }
+  .lista-tools select {
+    flex-shrink: 0; width: 122px; font-family: var(--font-sans); font-size: 13px; padding: 8px 6px;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  }
+
   .vta-sug { list-style: none; margin: 4px 0 6px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; max-height: 210px; overflow-y: auto; }
   .vta-sug li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
   .vta-sug li:active, .vta-sug li:hover { background: var(--rose-wash); }
@@ -897,18 +931,18 @@
       </div>
     </section>
 
-    <div class="subtabs" style="margin-bottom:16px;">
-      <button type="button" class="subtab active" id="cajaModoVentas">Ventas</button>
-      <button type="button" class="subtab" id="cajaModoGastos">Gastos</button>
-    </div>
-
     <div id="cajaVentasWrap">
     <section class="card" id="ventaFormCard">
       <div class="form-head">
-        <h2 class="section-title" id="ventaFormTitle">Nueva venta</h2>
+        <div class="pill-switch" data-modo-switch role="group" aria-label="Qué vas a cargar">
+          <button type="button" data-modo="ventas" class="active">Venta</button>
+          <button type="button" data-modo="gastos">Gasto</button>
+        </div>
+        <h2 class="section-title" id="ventaFormTitle" style="display:none;">Nueva venta</h2>
         <input type="date" id="vtaFecha" class="date-pill" title="Tocá para cambiar la fecha">
       </div>
-      <input type="text" id="vtaCliente" aria-label="Clienta (opcional)" placeholder="Clienta (opcional)" list="pedClienteList" autocomplete="off">
+      <input type="text" id="vtaCliente" aria-label="Clienta (opcional)" placeholder="Clienta (opcional)" list="vtaClienteList" autocomplete="off">
+      <datalist id="vtaClienteList"></datalist>
       <div class="ped-item-header"><span>Unid.</span><span>Precio (Gs.)</span><span>Detalle</span><span></span></div>
       <div id="vtaItemsList"></div>
       <div class="btn-pair">
@@ -931,79 +965,33 @@
         <span style="font-size:13.5px; color: var(--ink);">¿Quiere factura?</span>
       </label>
       <div id="vtaFacturaExtra" style="display:none;">
-        <label for="vtaNumeroFacturaInput">Nº de factura <span class="tc-hint">— tocá para modificarlo</span></label>
-        <input type="text" id="vtaNumeroFacturaInput" placeholder="001-001-0000001">
-        <label for="vtaRuc">RUC a facturar (opcional)</label>
-        <input type="text" id="vtaRuc" placeholder="Ej: 80012345-6">
-        <label for="vtaTelefono">Teléfono de la clienta (opcional)</label>
-        <input type="text" id="vtaTelefono" inputmode="tel" placeholder="Ej: 0981123456">
-        <label for="vtaEmail">Email de la clienta (opcional)</label>
-        <input type="text" id="vtaEmail" placeholder="Ej: cliente@correo.com">
+        <div class="inv-two">
+          <div><label for="vtaNumeroFacturaInput">Nº de factura</label>
+          <input type="text" id="vtaNumeroFacturaInput" placeholder="001-001-0000001"></div>
+          <div><label for="vtaRuc">RUC</label>
+          <input type="text" id="vtaRuc" placeholder="80012345-6"></div>
+        </div>
+        <div class="inv-two">
+          <div><label for="vtaTelefono">Teléfono</label>
+          <input type="text" id="vtaTelefono" inputmode="tel" placeholder="Opcional"></div>
+          <div><label for="vtaEmail">Email</label>
+          <input type="text" id="vtaEmail" placeholder="Opcional"></div>
+        </div>
       </div>
       <button class="btn-primary" id="saveVenta">Guardar venta</button>
       <button class="btn-secondary" id="cancelEditVenta" style="display:none;">Cancelar edición</button>
     </section>
 
-    <section class="card" id="ventasListCard">
-      <div class="balance-figure">
-        <div class="who">Vendido en <span id="ventaMesActualLabel"></span></div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <button type="button" id="ventaDesgloseToggle" class="chevron-btn" aria-label="Ver desglose facturado / sin facturar" title="Ver desglose">
-            <svg id="ventaChevronIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="amount rose" id="ventaTotalMesAmount">Gs. 0</div>
-        </div>
-        <div id="ventaDesglose" class="venta-desglose" style="display:none;">
-          <div class="calc-row">
-            <span>Facturadas</span>
-            <span style="display:flex; align-items:center; gap:6px;">
-              <button type="button" id="ventaWarnBtn" class="warn-btn" style="display:none;" title="¡Hay ventas pendientes de facturación!" aria-label="Aviso: hay ventas pendientes de facturación">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 1 21h22L12 2Zm0 6.5c.55 0 1 .45 1 1v5a1 1 0 0 1-2 0v-5c0-.55.45-1 1-1ZM12 18a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 12 18Z"/></svg>
-              </button>
-              <span class="val" id="ventaTotalFacturadas">Gs. 0</span>
-            </span>
-          </div>
-          <div class="calc-row"><span>Sin facturar</span><span class="val" id="ventaTotalSinFacturar">Gs. 0</span></div>
-          <div class="calc-row" style="margin-top:6px; padding-top:8px; border-top:1px dashed var(--line);"><span>En efectivo</span><span class="val" id="ventaMesEfectivo">Gs. 0</span></div>
-          <div class="calc-row"><span>Por transferencia</span><span class="val" id="ventaMesTransf">Gs. 0</span></div>
-          <div class="calc-row"><span>Con tarjeta</span><span class="val" id="ventaMesTarjeta">Gs. 0</span></div>
-        </div>
-      </div>
-
-      <h2 class="section-title">Ventas</h2>
-      <div class="subtabs">
-        <button type="button" class="subtab active" id="ventaFiltroMesBtn">Este mes</button>
-        <button type="button" class="subtab" id="ventaFiltroTodosBtn">Todos</button>
-      </div>
-      <div class="sort-row" id="ventaMesNavRow">
-        <button class="btn-secondary" id="ventaMesPrev" style="width:auto; margin:0; padding:8px 14px;">‹</button>
-        <div class="sort-label" id="ventaMesNavLabel" style="flex:1; text-align:center; font-size:13.5px; color: var(--ink);"></div>
-        <button class="btn-secondary" id="ventaMesNext" style="width:auto; margin:0; padding:8px 14px;">›</button>
-      </div>
-      <div class="search-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="ventaSearch" placeholder="Buscar por clienta o detalle">
-      </div>
-      <div class="sort-row">
-        <label for="ventaSort" class="sort-label">Ordenar por</label>
-        <select id="ventaSort">
-          <option value="reciente">Más reciente</option>
-          <option value="antiguo">Más antiguo</option>
-          <option value="mayor">Mayor monto</option>
-          <option value="menor">Menor monto</option>
-        </select>
-      </div>
-      <div style="margin-top: 10px;">
-        <div id="ventasList"></div>
-        <div class="empty-state" id="ventasEmpty">Todavía no cargaste ninguna venta.</div>
-      </div>
-    </section>
     </div>
 
     <div id="cajaGastosWrap" style="display:none;">
       <section class="card" id="gastoFormCard">
         <div class="form-head">
-          <h2 class="section-title" id="gastoFormTitle">Nuevo gasto</h2>
+          <div class="pill-switch" data-modo-switch role="group" aria-label="Qué vas a cargar">
+          <button type="button" data-modo="ventas">Venta</button>
+          <button type="button" data-modo="gastos" class="active">Gasto</button>
+        </div>
+        <h2 class="section-title" id="gastoFormTitle" style="display:none;">Nuevo gasto</h2>
           <input type="date" id="gastoFecha" class="date-pill" title="Tocá para cambiar la fecha">
         </div>
         <label for="gastoDesc">Detalle</label>
@@ -1020,24 +1008,70 @@
         <button class="btn-primary" id="saveGasto">Guardar gasto</button>
         <button class="btn-secondary" id="cancelEditGasto" style="display:none;">Cancelar edición</button>
       </section>
-
-      <section class="card" id="gastosListCard">
-        <div class="balance-figure">
-          <div class="who">Gastos de <span id="gastoMesLabel"></span></div>
-          <div class="amount clay" id="gastoTotalMes">Gs. 0</div>
-        </div>
-        <h2 class="section-title">Gastos</h2>
-        <div class="sort-row" style="margin-top:0;">
-          <button class="btn-secondary" id="gastoMesPrev" style="width:auto; margin:0; padding:8px 14px;">‹</button>
-          <div class="sort-label" id="gastoMesNavLabel" style="flex:1; text-align:center; font-size:13.5px; color: var(--ink);"></div>
-          <button class="btn-secondary" id="gastoMesNext" style="width:auto; margin:0; padding:8px 14px;">›</button>
-        </div>
-        <div style="margin-top: 10px;">
-          <div id="gastosList"></div>
-          <div class="empty-state" id="gastosEmpty">Todavía no cargaste ningún gasto en este mes.</div>
-        </div>
-      </section>
     </div>
+
+    <section class="card" id="movsListCard">
+      <div class="lista-head">
+        <div class="pill-switch" id="listaTipoSwitch" role="group" aria-label="Qué querés ver">
+          <button type="button" data-tipo="ventas" class="active">Ventas</button>
+          <button type="button" data-tipo="gastos">Gastos</button>
+        </div>
+        <div class="pill-switch soft" id="listaPeriodoSwitch" role="group" aria-label="Período">
+          <button type="button" data-periodo="mes" class="active">Mes</button>
+          <button type="button" data-periodo="anio">Año</button>
+        </div>
+      </div>
+      <div class="periodo-nav">
+        <button type="button" id="periodoPrev" aria-label="Período anterior">‹</button>
+        <span id="periodoLabel" aria-live="polite"></span>
+        <button type="button" id="periodoNext" aria-label="Período siguiente">›</button>
+      </div>
+      <div class="balance-figure">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" id="listaDesgloseToggle" class="chevron-btn" aria-label="Ver desglose" title="Ver desglose">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="amount rose" id="listaTotal">Gs. 0</div>
+        </div>
+        <div id="ventaDesglose" class="venta-desglose" style="display:none;">
+          <div class="calc-row">
+            <span>Facturadas</span>
+            <span style="display:flex; align-items:center; gap:6px;">
+              <button type="button" id="ventaWarnBtn" class="warn-btn" style="display:none;" title="¡Hay ventas pendientes de facturación!" aria-label="Aviso: hay ventas pendientes de facturación">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 1 21h22L12 2Zm0 6.5c.55 0 1 .45 1 1v5a1 1 0 0 1-2 0v-5c0-.55.45-1 1-1ZM12 18a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 12 18Z"/></svg>
+              </button>
+              <span class="val" id="ventaTotalFacturadas">Gs. 0</span>
+            </span>
+          </div>
+          <div class="calc-row"><span>Sin facturar</span><span class="val" id="ventaTotalSinFacturar">Gs. 0</span></div>
+          <div class="calc-row" style="margin-top:6px; padding-top:8px; border-top:1px dashed var(--line);"><span>En efectivo</span><span class="val" id="ventaMesEfectivo">Gs. 0</span></div>
+          <div class="calc-row"><span>Por transferencia</span><span class="val" id="ventaMesTransf">Gs. 0</span></div>
+          <div class="calc-row"><span>Con tarjeta</span><span class="val" id="ventaMesTarjeta">Gs. 0</span></div>
+        </div>
+        <div id="gastoDesglose" class="venta-desglose" style="display:none;">
+          <div class="calc-row"><span>En efectivo</span><span class="val" id="gastoEfectivo">Gs. 0</span></div>
+          <div class="calc-row"><span>Por transferencia</span><span class="val" id="gastoTransf">Gs. 0</span></div>
+          <div class="calc-row"><span>Pagó Romi</span><span class="val" id="gastoRomi">Gs. 0</span></div>
+        </div>
+      </div>
+      <div class="lista-tools">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="ventaSearch" placeholder="Buscar" aria-label="Buscar">
+        </div>
+        <select id="ventaSort" aria-label="Ordenar por">
+          <option value="reciente">Más reciente</option>
+          <option value="antiguo">Más antiguo</option>
+          <option value="mayor">Mayor monto</option>
+          <option value="menor">Menor monto</option>
+        </select>
+      </div>
+      <div style="margin-top: 10px;">
+        <div id="ventasList"></div>
+        <div id="gastosList" style="display:none;"></div>
+        <div class="empty-state" id="listaEmpty"></div>
+      </div>
+    </section>
   </section>
 
 </main>
@@ -1754,7 +1788,8 @@
     return fmtReal(n);
   }
   function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-  function todayStr(){ return new Date().toISOString().slice(0,10); }
+  // Fecha local, no UTC: si no, después de las 21:00 lo cargado quedaba con la fecha de mañana.
+  function todayStr(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function fmtDate(d){
     try {
       var datePart = String(d).split('T')[0];
@@ -3015,18 +3050,99 @@
   }
 
   document.getElementById('vtaFacturado').addEventListener('change', function(){
+    if (vtaAuto) vtaAuto.marco = false; // lo decidió la vendedora
+    mostrarFacturaExtra();
+  });
+  function mostrarFacturaExtra(){
+    var chk = document.getElementById('vtaFacturado');
     var extra = document.getElementById('vtaFacturaExtra');
-    extra.style.display = this.checked ? 'block' : 'none';
+    extra.style.display = chk.checked ? 'block' : 'none';
     var numInput = document.getElementById('vtaNumeroFacturaInput');
-    if (this.checked && !numInput.value.trim()) {
+    if (chk.checked && !numInput.value.trim()) {
       var existente = activeVentaEditId ? state.ventas.find(function(x){ return x.id === activeVentaEditId; }) : null;
       numInput.value = (existente && existente.numeroFactura) ? existente.numeroFactura : nextNumeroFactura();
     }
+  }
+
+  /* Si la clienta ya compró antes, se traen sus datos de factura.
+     - "¿Quiere factura?" se marca solo si su última compra fue con factura.
+     - RUC, teléfono y email salen de la venta más reciente que los tenga.
+     - Nunca se pisa algo escrito a mano, y al cambiar de clienta se quita lo que se había traído. */
+  var vtaAuto = null; // lo último que completó la app
+  var VTA_AUTO_CAMPOS = { ruc: 'vtaRuc', telefono: 'vtaTelefono', email: 'vtaEmail' };
+  function datosFacturaDe(nombre){
+    var k = normTxt(nombre).trim().replace(/\s+/g, ' ');
+    if (!k) return null;
+    var suyas = state.ventas.filter(function(v){ return normTxt(v.cliente).trim().replace(/\s+/g, ' ') === k; });
+    if (!suyas.length) return null;
+    suyas.sort(function(a, b){
+      return (b.fecha || '').localeCompare(a.fecha || '') || (b.numeroInterno || 0) - (a.numeroInterno || 0);
+    });
+    var d = { clave: k, factura: !!suyas[0].aFacturar };
+    Object.keys(VTA_AUTO_CAMPOS).forEach(function(c){
+      var con = suyas.find(function(v){ return String(v[c] || '').trim(); });
+      d[c] = con ? String(con[c]).trim() : '';
+    });
+    return d;
+  }
+  function autocompletarFactura(){
+    if (activeVentaEditId) return;
+    var d = datosFacturaDe(document.getElementById('vtaCliente').value);
+    if ((d ? d.clave : '') === (vtaAuto ? vtaAuto.clave : '')) return;
+    var chk = document.getElementById('vtaFacturado');
+    Object.keys(VTA_AUTO_CAMPOS).forEach(function(c){
+      var el = document.getElementById(VTA_AUTO_CAMPOS[c]);
+      if (!el.value.trim() || (vtaAuto && el.value === vtaAuto[c])) el.value = d ? d[c] : '';
+    });
+    var marcadoPorApp = !!(vtaAuto && vtaAuto.marco);
+    if (d) d.marco = marcadoPorApp;
+    if (d && d.factura && !chk.checked) {
+      chk.checked = true; d.marco = true; mostrarFacturaExtra();
+    } else if (marcadoPorApp && !(d && d.factura)) {
+      chk.checked = false; mostrarFacturaExtra();
+      document.getElementById('vtaNumeroFacturaInput').value = '';
+      if (d) d.marco = false;
+    }
+    vtaAuto = d;
+  }
+  var vtaAutoTimer = null;
+  document.getElementById('vtaCliente').addEventListener('input', function(ev){
+    clearTimeout(vtaAutoTimer);
+    // Elegir de la lista completa al instante; al tipear se espera una pausa.
+    var elegido = !ev.inputType || ev.inputType === 'insertReplacementText';
+    vtaAutoTimer = setTimeout(autocompletarFactura, elegido ? 0 : 450);
   });
+  document.getElementById('vtaCliente').addEventListener('change', autocompletarFactura);
+
+  function renderVtaClienteList(){
+    var vistos = {}, nombres = [];
+    [state.ventas, state.pedidos].forEach(function(arr){ arr.forEach(function(x){ agregar(x.cliente); }); });
+    state.clientas.forEach(function(c){ agregar(c.nombre); });
+    function agregar(n){
+      n = String(n || '').trim();
+      var k = normTxt(n);
+      if (!k || vistos[k]) return;
+      vistos[k] = 1; nombres.push(n);
+    }
+    nombres.sort(function(a, b){ return a.localeCompare(b); });
+    var dl = document.getElementById('vtaClienteList');
+    dl.innerHTML = '';
+    nombres.forEach(function(n){ var o = document.createElement('option'); o.value = n; dl.appendChild(o); });
+  }
+
+  // Al editar, el selector Venta/Gasto deja lugar al título ("Editar venta #05").
+  function setFormEditando(cardId, editando){
+    var card = document.getElementById(cardId);
+    card.querySelector('.pill-switch').style.display = editando ? 'none' : '';
+    card.querySelector('.section-title').style.display = editando ? '' : 'none';
+  }
 
   function resetVentaForm(){
+    clearTimeout(vtaAutoTimer);
     activeVentaEditId = null;
     document.getElementById('ventaFormTitle').textContent = 'Nueva venta';
+    setFormEditando('ventaFormCard', false);
+    vtaAuto = null;
     document.getElementById('saveVenta').textContent = 'Guardar venta';
     document.getElementById('cancelEditVenta').style.display = 'none';
     document.getElementById('vtaCliente').value = '';
@@ -3087,6 +3203,7 @@
     save();
     renderVentasList();
     renderVentaTotalMes();
+    mostrarEnLista('ventas');
     resetVentaForm();
   });
 
@@ -3094,6 +3211,9 @@
     var v = state.ventas.find(function(x){ return x.id === id; });
     if (!v) return;
     activeVentaEditId = id;
+    setCajaModo('ventas');
+    vtaAuto = null;
+    setFormEditando('ventaFormCard', true);
     document.getElementById('ventaFormTitle').textContent = 'Editar venta #' + String(v.numeroInterno || 0).padStart(2, '0');
     document.getElementById('saveVenta').textContent = 'Guardar cambios';
     document.getElementById('cancelEditVenta').style.display = 'block';
@@ -3139,23 +3259,56 @@
     renderVentasList();
   }
 
-  function ventasDelMesActual(){
-    var now = new Date();
-    return state.ventas.filter(function(v){
-      var d = new Date((v.fecha || '') + 'T00:00:00');
-      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+  /* La lista de abajo de Caja: Ventas o Gastos, por mes o por año. El total siempre es el del período elegido. */
+  var listaTipo = 'ventas';
+  var listaPeriodo = 'mes';
+  var periodoSel = new Date();
+  periodoSel.setDate(1); // evita saltos de mes al retroceder desde un día 29-31
+  function enPeriodo(x){
+    var f = /^(\d{4})-(\d{2})/.exec(x.fecha || '');
+    if (!f) return listaPeriodo === 'anio' && periodoSel.getFullYear() === new Date().getFullYear(); // sin fecha: que no se pierda de vista
+    return Number(f[1]) === periodoSel.getFullYear() && (listaPeriodo === 'anio' || Number(f[2]) === periodoSel.getMonth() + 1);
+  }
+  function ordenarLista(arr){
+    var mode = getVentaSort();
+    return arr.sort(function(a, b){
+      if (mode === 'mayor') return (b.monto || 0) - (a.monto || 0);
+      if (mode === 'menor') return (a.monto || 0) - (b.monto || 0);
+      var c = (a.fecha || '0000-00-00').localeCompare(b.fecha || '0000-00-00');
+      return mode === 'antiguo' ? c : -c;
     });
   }
+  function renderListaCaja(){
+    var ventas = listaTipo === 'ventas';
+    document.querySelectorAll('#listaTipoSwitch button').forEach(function(b){ b.classList.toggle('active', b.dataset.tipo === listaTipo); });
+    document.querySelectorAll('#listaPeriodoSwitch button').forEach(function(b){ b.classList.toggle('active', b.dataset.periodo === listaPeriodo); });
+    document.getElementById('periodoLabel').textContent = listaPeriodo === 'anio' ? String(periodoSel.getFullYear()) : ventaMesLabel(periodoSel);
+    document.getElementById('ventaSearch').placeholder = ventas ? 'Clienta o detalle' : 'Detalle';
+    document.getElementById('ventaSort').value = getVentaSort();
+    var abierto = document.getElementById('listaDesgloseToggle').classList.contains('open');
+    document.getElementById('ventaDesglose').style.display = abierto && ventas ? 'block' : 'none';
+    document.getElementById('gastoDesglose').style.display = abierto && !ventas ? 'block' : 'none';
+    document.getElementById('ventasList').style.display = ventas ? '' : 'none';
+    document.getElementById('gastosList').style.display = ventas ? 'none' : '';
+    var amt = document.getElementById('listaTotal');
+    amt.classList.toggle('rose', ventas); amt.classList.toggle('clay', !ventas);
+    if (ventas) { renderVentasList(); renderVentaTotalMes(); } else renderGastosList();
+  }
+  function mostrarEnLista(tipo){ if (listaTipo !== tipo) { listaTipo = tipo; renderListaCaja(); } }
+  function mostrarVacio(hay, texto){
+    var empty = document.getElementById('listaEmpty');
+    empty.style.display = hay ? 'none' : 'block';
+    if (!hay) empty.textContent = ventaSearchQ ? 'No se encontró nada con esa búsqueda.' : texto;
+  }
   function renderVentaTotalMes(){
-    var ventasMes = ventasDelMesActual();
+    var ventasMes = state.ventas.filter(enPeriodo);
     var total = ventasMes.reduce(function(s, v){ return s + (v.monto || 0); }, 0);
     // "Facturadas" = ventas que se marcaron "A facturar" (aunque todavía estén pendientes
     // de que les toque el número verde); "Sin facturar" = las que nunca se tildaron así.
     var facturadas = ventasMes.filter(function(v){ return v.aFacturar; }).reduce(function(s, v){ return s + (v.monto || 0); }, 0);
     var sinFacturar = ventasMes.filter(function(v){ return !v.aFacturar; }).reduce(function(s, v){ return s + (v.monto || 0); }, 0);
     var hayPendientes = ventasMes.some(function(v){ return v.aFacturar && !v.facturado; });
-    document.getElementById('ventaTotalMesAmount').textContent = fmt(total);
-    document.getElementById('ventaMesActualLabel').textContent = ventaMesLabel(new Date());
+    if (listaTipo === 'ventas') document.getElementById('listaTotal').textContent = fmt(total);
     document.getElementById('ventaTotalFacturadas').textContent = fmt(facturadas);
     document.getElementById('ventaTotalSinFacturar').textContent = fmt(sinFacturar);
     document.getElementById('ventaWarnBtn').style.display = hayPendientes ? 'flex' : 'none';
@@ -3168,11 +3321,9 @@
     renderCaja();
   }
 
-  document.getElementById('ventaDesgloseToggle').addEventListener('click', function(){
-    var box = document.getElementById('ventaDesglose');
-    var abierto = box.style.display !== 'none';
-    box.style.display = abierto ? 'none' : 'block';
-    this.classList.toggle('open', !abierto);
+  document.getElementById('listaDesgloseToggle').addEventListener('click', function(){
+    this.classList.toggle('open');
+    renderListaCaja();
   });
 
   document.getElementById('ventaWarnBtn').addEventListener('click', function(ev){
@@ -3184,81 +3335,41 @@
   function getVentaSort(){ try { return localStorage.getItem(VENTA_SORT_KEY) || 'reciente'; } catch(e){ return 'reciente'; } }
   function setVentaSort(v){ try { localStorage.setItem(VENTA_SORT_KEY, v); } catch(e){} }
 
-  var ventaFiltroModo = 'mes';
-  var ventaMesSel = new Date();
-  ventaMesSel.setDate(1); // evita saltos de mes al retroceder desde un día 29-31
   var ventaSearchQ = '';
 
-  document.getElementById('ventaFiltroMesBtn').addEventListener('click', function(){
-    ventaFiltroModo = 'mes';
-    this.classList.add('active');
-    document.getElementById('ventaFiltroTodosBtn').classList.remove('active');
-    document.getElementById('ventaMesNavRow').style.display = 'flex';
-    renderVentasList();
+  document.querySelectorAll('#listaTipoSwitch button').forEach(function(b){
+    b.addEventListener('click', function(){ listaTipo = b.dataset.tipo; renderListaCaja(); });
   });
-  document.getElementById('ventaFiltroTodosBtn').addEventListener('click', function(){
-    ventaFiltroModo = 'todos';
-    this.classList.add('active');
-    document.getElementById('ventaFiltroMesBtn').classList.remove('active');
-    document.getElementById('ventaMesNavRow').style.display = 'none';
-    renderVentasList();
+  document.querySelectorAll('#listaPeriodoSwitch button').forEach(function(b){
+    b.addEventListener('click', function(){ listaPeriodo = b.dataset.periodo; renderListaCaja(); });
   });
-  document.getElementById('ventaMesPrev').addEventListener('click', function(){
-    ventaMesSel.setMonth(ventaMesSel.getMonth() - 1);
-    renderVentasList();
-  });
-  document.getElementById('ventaMesNext').addEventListener('click', function(){
-    ventaMesSel.setMonth(ventaMesSel.getMonth() + 1);
-    renderVentasList();
-  });
+  function moverPeriodo(n){
+    if (listaPeriodo === 'anio') periodoSel.setFullYear(periodoSel.getFullYear() + n);
+    else periodoSel.setMonth(periodoSel.getMonth() + n);
+    renderListaCaja();
+  }
+  document.getElementById('periodoPrev').addEventListener('click', function(){ moverPeriodo(-1); });
+  document.getElementById('periodoNext').addEventListener('click', function(){ moverPeriodo(1); });
   document.getElementById('ventaSearch').addEventListener('input', function(){
     ventaSearchQ = this.value.trim().toLowerCase();
-    renderVentasList();
+    renderListaCaja();
   });
   document.getElementById('ventaSort').addEventListener('change', function(){
     setVentaSort(this.value);
-    renderVentasList();
+    renderListaCaja();
   });
 
   function renderVentasList(){
+    renderVtaClienteList();
     var wrap = document.getElementById('ventasList');
-    var empty = document.getElementById('ventasEmpty');
     wrap.innerHTML = '';
 
-    var mode = getVentaSort();
-    var sortSel = document.getElementById('ventaSort');
-    if (sortSel.value !== mode) sortSel.value = mode;
-
-    document.getElementById('ventaMesNavLabel').textContent = ventaMesLabel(ventaMesSel);
-
     var filtradas = state.ventas.filter(function(v){
-      if (ventaFiltroModo === 'mes') {
-        var d = new Date((v.fecha || '') + 'T00:00:00');
-        if (d.getFullYear() !== ventaMesSel.getFullYear() || d.getMonth() !== ventaMesSel.getMonth()) return false;
-      }
-      if (ventaSearchQ) {
-        var hay = ((v.cliente || '') + ' ' + (v.detalle || '')).toLowerCase();
-        if (hay.indexOf(ventaSearchQ) === -1) return false;
-      }
-      return true;
+      if (!enPeriodo(v)) return false;
+      return !ventaSearchQ || ((v.cliente || '') + ' ' + (v.detalle || '')).toLowerCase().indexOf(ventaSearchQ) !== -1;
     });
-
-    if (filtradas.length === 0) {
-      empty.style.display = 'block';
-      empty.textContent = ventaSearchQ
-        ? 'No se encontraron ventas con esa búsqueda.'
-        : 'Todavía no cargaste ninguna venta en este período.';
-      return;
-    }
-    empty.style.display = 'none';
-
-    filtradas.sort(function(a, b){
-      if (mode === 'mayor') return (b.monto || 0) - (a.monto || 0);
-      if (mode === 'menor') return (a.monto || 0) - (b.monto || 0);
-      var da = a.fecha || '0000-00-00', db = b.fecha || '0000-00-00';
-      if (mode === 'antiguo') return da < db ? -1 : (da > db ? 1 : 0);
-      return db < da ? -1 : (db > da ? 1 : 0); // reciente (default)
-    });
+    if (listaTipo === 'ventas') mostrarVacio(filtradas.length, 'No hay ventas en este período.');
+    ordenarLista(filtradas);
 
     filtradas.forEach(function(v){
       var row = document.createElement('div'); row.className = 'client-row'; row.style.cursor = 'default';
@@ -4334,18 +4445,16 @@
   function setCajaModo(modo){
     document.getElementById('cajaVentasWrap').style.display = modo === 'ventas' ? 'block' : 'none';
     document.getElementById('cajaGastosWrap').style.display = modo === 'gastos' ? 'block' : 'none';
-    document.getElementById('cajaModoVentas').classList.toggle('active', modo === 'ventas');
-    document.getElementById('cajaModoGastos').classList.toggle('active', modo === 'gastos');
-    if (modo === 'gastos') renderGastosList();
+    document.querySelectorAll('[data-modo-switch] button').forEach(function(b){ b.classList.toggle('active', b.dataset.modo === modo); });
   }
-  document.getElementById('cajaModoVentas').addEventListener('click', function(){ setCajaModo('ventas'); });
-  document.getElementById('cajaModoGastos').addEventListener('click', function(){ setCajaModo('gastos'); });
+  // Elegir qué cargar también muestra esa lista abajo; elegir la lista de abajo no toca el formulario.
+  document.querySelectorAll('[data-modo-switch] button').forEach(function(b){
+    b.addEventListener('click', function(){ setCajaModo(b.dataset.modo); mostrarEnLista(b.dataset.modo); });
+  });
 
   /* Gastos */
   document.getElementById('gastoFecha').value = todayStr();
   var activeGastoEditId = null;
-  var gastoMesSel = new Date();
-  gastoMesSel.setDate(1);
 
   // Un gasto "Pagó Romi" mantiene un movimiento vinculado en Saldo (DARA le debe a Romi).
   function syncGastoSaldo(g){
@@ -4367,6 +4476,7 @@
   function resetGastoForm(){
     activeGastoEditId = null;
     document.getElementById('gastoFormTitle').textContent = 'Nuevo gasto';
+    setFormEditando('gastoFormCard', false);
     document.getElementById('saveGasto').textContent = 'Guardar gasto';
     document.getElementById('cancelEditGasto').style.display = 'none';
     document.getElementById('gastoDesc').value = '';
@@ -4394,6 +4504,7 @@
     syncGastoSaldo(g);
     save();
     renderGastosList(); renderCaja(); renderSaldo();
+    mostrarEnLista('gastos');
     resetGastoForm();
   });
 
@@ -4401,6 +4512,8 @@
     var g = state.gastos.find(function(x){ return x.id === id; });
     if (!g) return;
     activeGastoEditId = id;
+    setCajaModo('gastos');
+    setFormEditando('gastoFormCard', true);
     document.getElementById('gastoFormTitle').textContent = 'Editar gasto';
     document.getElementById('saveGasto').textContent = 'Guardar cambios';
     document.getElementById('cancelEditGasto').style.display = 'block';
@@ -4426,31 +4539,21 @@
     }, 'Eliminar gasto');
   }
 
-  document.getElementById('gastoMesPrev').addEventListener('click', function(){
-    gastoMesSel.setMonth(gastoMesSel.getMonth() - 1); renderGastosList();
-  });
-  document.getElementById('gastoMesNext').addEventListener('click', function(){
-    gastoMesSel.setMonth(gastoMesSel.getMonth() + 1); renderGastosList();
-  });
-
   function renderGastosList(){
     var wrap = document.getElementById('gastosList');
-    var empty = document.getElementById('gastosEmpty');
     wrap.innerHTML = '';
-    var label = ventaMesLabel(gastoMesSel);
-    document.getElementById('gastoMesNavLabel').textContent = label;
-    document.getElementById('gastoMesLabel').textContent = label;
+    var delPeriodo = state.gastos.filter(enPeriodo);
+    var porForma = function(fp){ return sumMonto(delPeriodo, function(g){ return (g.formaPago || 'efectivo') === fp; }); };
+    document.getElementById('gastoEfectivo').textContent = fmt(porForma('efectivo'));
+    document.getElementById('gastoTransf').textContent = fmt(porForma('transferencia'));
+    document.getElementById('gastoRomi').textContent = fmt(porForma('romi'));
+    if (listaTipo === 'gastos') document.getElementById('listaTotal').textContent = fmt(sumMonto(delPeriodo, function(){ return true; }));
 
-    var filtrados = state.gastos.filter(function(g){
-      var d = new Date((g.fecha || '') + 'T00:00:00');
-      return d.getFullYear() === gastoMesSel.getFullYear() && d.getMonth() === gastoMesSel.getMonth();
+    var filtrados = delPeriodo.filter(function(g){
+      return !ventaSearchQ || (g.desc || '').toLowerCase().indexOf(ventaSearchQ) !== -1;
     });
-    var total = filtrados.reduce(function(s, g){ return s + (g.monto || 0); }, 0);
-    document.getElementById('gastoTotalMes').textContent = fmt(total);
-
-    if (filtrados.length === 0) { empty.style.display = 'block'; return; }
-    empty.style.display = 'none';
-    filtrados.sort(function(a, b){ return (a.fecha || '') < (b.fecha || '') ? 1 : ((a.fecha || '') > (b.fecha || '') ? -1 : 0); });
+    if (listaTipo === 'gastos') mostrarVacio(filtrados.length, 'No hay gastos en este período.');
+    ordenarLista(filtrados);
 
     filtrados.forEach(function(g){
       var row = document.createElement('div'); row.className = 'client-row'; row.style.cursor = 'default';
@@ -4707,6 +4810,8 @@
     if (CURRENT_ROLE) { showApp(); return; }
     presentLock();
   }
+
+  renderListaCaja(); // estado inicial de los selectores
 
   /* ---------- Init ---------- */
   (async function boot(){
